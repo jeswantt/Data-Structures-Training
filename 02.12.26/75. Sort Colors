@@ -1,0 +1,21 @@
+class Solution {
+    public int updateVal(int[] nums, Map<Integer,Integer> map, int key, int curIdx) {
+        if (map.containsKey(key)){
+            int frequency = map.get(key);
+            while(frequency > 0){
+                nums[curIdx++] = key;
+                frequency--;
+            }
+        }
+        return curIdx;
+    }
+    public void sortColors(int[] nums) {
+        HashMap<Integer,Integer> map = new HashMap<>();
+        for (int num : nums){
+            map.put(num,map.getOrDefault(num,0) + 1);
+        }
+        int curIdx = updateVal(nums,map,0,0);
+        curIdx = updateVal(nums,map,1,curIdx);
+        curIdx = updateVal(nums,map,2,curIdx); 
+    }
+}
