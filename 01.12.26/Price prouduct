@@ -1,0 +1,20 @@
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n, i;
+        System.out.print("Enter number of products: ");
+        n = sc.nextInt();
+        double price[] = new double[n];
+        for(i = 0; i < n; i++) {
+            System.out.print("Enter price of product " + (i+1) + ": ");
+            price[i] = sc.nextDouble();
+            price[i] = price[i] * 1.10;
+        }
+        System.out.println("\nUpdated Prices:");
+        for(i = 0; i < n; i++) {
+            System.out.printf("Product %d: %.2f\n", i+1, price[i]);
+        }
+        sc.close();
+    }
+}
