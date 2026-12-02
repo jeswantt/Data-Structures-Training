@@ -1,0 +1,29 @@
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int water[][] = new int[5][10];
+        int daily[] = new int[5];
+        int n, i, j, cumulative = 0, total = 0;
+        for(i = 0; i < 5; i++) {
+            System.out.print("Day " + (i+1) + " - Number of times: ");
+            n = sc.nextInt();
+            for(j = 0; j < n; j++) {
+                System.out.print("Enter water (ml): ");
+                water[i][j] = sc.nextInt();
+                daily[i] += water[i][j];
+            }
+        }
+        System.out.println("\nDay\tDaily\tCumulative\tStatus");
+        for(i = 0; i < 5; i++) {
+            cumulative += daily[i];
+            total += daily[i];
+
+            System.out.println((i+1) + "\t" + daily[i] + "\t" +
+                cumulative + "\t\t" +
+                (daily[i] >= 2000 ? "Achieved" : "Not Achieved"));
+        }
+        System.out.println("\nTotal Water: " + total + " ml");
+        sc.close();
+    }
+}
