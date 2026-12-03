@@ -1,0 +1,39 @@
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        if(head == null || head.next == null) return true;
+        ListNode slow = head, fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        ListNode reversedListNode = reverseList(slow);
+        slow = head;
+        while(reversedListNode != null){
+            if(reversedListNode.val != slow.val) return false;
+            reversedListNode = reversedListNode.next;
+            slow = slow.next;
+        }
+
+        return true;
+
+
+    }
+
+    public ListNode reverseList(ListNode head) {
+        if(head == null || head.next == null) return head;
+
+        ListNode prev = null, node = head;
+
+        while(node != null){
+            ListNode t = node.next;
+            node.next = prev;
+            prev = node;
+            node = t;
+        }
+
+        return prev;
+
+    }
+}
